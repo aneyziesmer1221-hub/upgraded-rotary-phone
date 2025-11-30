@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tıklama / Idle Oyunu</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f0f0;
+            margin-top: 50px;
+        }
+        #score {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 20px 40px;
+            font-size: 1.2em;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            margin: 5px;
+            transition: transform 0.1s, background-color 0.2s;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h1>Tıklama / Idle Oyunu</h1>
+    <div id="score">Puan: 0</div>
+
+    <button id="clickButton">Tıkla!</button>
+    <br>
+    <button id="upgradeButton">Güçlendir (+1 tıklama puanı için 10 puan)</button>
+    <br>
+    <button id="payButton">Bonus Satın Al (+1 Tıklama Gücü için 10 Puan)</button>
+
+    <!-- Reklam eklemeye uygun alan -->
+    <div id="reklamAlani" style="margin-top:20px;"></div>
+
+    <script>
+        let score = 0;
+        let clickValue = 1;
+
+        const scoreDisplay = document.getElementById("score");
+        const clickButton = document.getElementById("clickButton");
+        const upgradeButton = document.getElementById("upgradeButton");
+        const payButton = document.getElementById("payButton");
+
+        // Tıklama ile puan kazanma
+        clickButton.addEventListener("click", () => {
+            score += clickValue;
+            scoreDisplay.textContent = "Puan: " + score;
+
+            clickButton.style.transform = "scale(1.2)";
+            setTimeout(() => {
+                clickButton.style.transform = "scale(1)";
+            }, 100);
+        });
+
+        // Otomatik puan (idle) - her 5 saniye +1
+        setInterval(() => {
+            score += 1;
+            scoreDisplay.textContent = "Puan: " + score;
+        }, 5000);
+
+        // Upgrade butonu
+        upgradeButton.addEventListener("click", () => {
+            if(score >= 10){
+                score -= 10;
+                clickValue += 1;
+                scoreDisplay.textContent = "Puan: " + score;
+                alert("Tıklama gücünüz arttı! Artık +" + clickValue + " puan kazanıyorsunuz.");
+            } else {
+                alert("Güçlendirme için en az 10 puan gerekli!");
+            }
+        });
+
+        // Bonus butonu
+        payButton.addEventListener("click", () => {
+            if(score >= 10){
+                score -= 10;
+                clickValue += 1;
+                scoreDisplay.textContent = "Puan: " + score;
+                alert("Tıklama gücünüz arttı! Artık +" + clickValue + " puan kazanıyorsunuz.");
+            } else {
+                alert("Bonus için en az 10 puan gerekli!");
+            }
+        });
+    </script>
+</body>
+</html>
